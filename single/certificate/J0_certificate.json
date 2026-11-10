@@ -1,0 +1,118 @@
+{
+  "certified_target": true,
+  "claims": [
+    {
+      "S": "0.01",
+      "id": "generated-verified-small-endpoint-log-bound",
+      "kind": "small_endpoint_log_bound",
+      "note": "Checkable small-endpoint component.",
+      "u_upper": "0.725"
+    },
+    {
+      "id": "generated-verified-critical-window-concavity",
+      "j3_abs_bound": "1",
+      "kind": "critical_window_concavity",
+      "left": {
+        "s": "0.43056",
+        "y": [
+          "0.257142032328931300594934707664695624951380692492209210448055",
+          "0.257142032328931300594934708064695624951380680985226595088303"
+        ]
+      },
+      "mu": "0.123",
+      "note": "Checkable critical-window component.",
+      "right": {
+        "s": "0.43057",
+        "y": [
+          "0.257146715944079416426225044991415111335023663204392229365333",
+          "0.257146715944079416426225045391415111335023651697409614005581"
+        ]
+      },
+      "s": [
+        "0.43056",
+        "0.43057"
+      ],
+      "theta_F4_bound": "50",
+      "theta_F4_domain_right": "0.43057",
+      "theta_N": 320,
+      "y": [
+        "0.257142032328931200594934707865",
+        "0.257146715944079516426225045191"
+      ]
+    },
+    {
+      "B": "0.43056",
+      "endpoint": {
+        "s": "0.43056",
+        "y": [
+          "0.257142032328931300594934707664695624951380692492209210448055",
+          "0.257142032328931300594934708064695624951380680985226595088303"
+        ]
+      },
+      "finite_series_order": 40,
+      "id": "generated-verified-left-compact-0p01-0p43056",
+      "j2_degree": 10,
+      "j2_tail_abs_bound": "0.001",
+      "j3_degree": 10,
+      "j3_tail_abs_bound": "0.001",
+      "kind": "left_compact_series_proof",
+      "mu": "0.12",
+      "norm_radius": "0.55",
+      "note": "Derived proof claim for [0.01,0.43056]: verifies the u norm bound, finite left-series algebra, and J''/J''' tail allowances used by that algebra.",
+      "tail_series_order": 126,
+      "theta_F4_bound": "50",
+      "theta_F4_domain_right": "0.43056",
+      "theta_N": 320,
+      "u_L_upper_bound": "0.4",
+      "u_aux_radius": "0.7",
+      "u_ball_norm_bound": "1",
+      "u_error_norm_upper_bound": "1e-12",
+      "u_norm_bound": "0.91",
+      "u_polynomial_degree": 30,
+      "u_residual_norm_upper_bound": "1e-12",
+      "u_residual_order": 120
+    },
+    {
+      "id": "generated-verified-right-curvature-0p43057-0p7",
+      "kind": "curvature_decreasing_file",
+      "note": "Checkable decreasing component on [0.43057,0.7]; regenerate rows with numeric/generate_right_curvature_cells.py.",
+      "rows_file": "right_curvature_cells_0p43057_0p7.generated.json"
+    },
+    {
+      "id": "generated-verified-right-derivative-0p7-4",
+      "kind": "derivative_negative_file",
+      "note": "Checkable decreasing component on [0.7,4]; regenerate rows with numeric/generate_right_derivative_cells.py.",
+      "rows_file": "right_derivative_cells_0p7_4.generated.json"
+    },
+    {
+      "N": 1200,
+      "S": "12",
+      "id": "generated-verified-large-tail-s-ge-12",
+      "kind": "large_tail_left_rectangles",
+      "note": "This claim is checkable by checker/check_certificate.py. It verifies only the large-tail component."
+    },
+    {
+      "cell_width": "0.1",
+      "id": "generated-verified-right-value-cells-4-12",
+      "kind": "right_value_cells",
+      "left": "4",
+      "note": "Checkable direct-value component on [4,12].",
+      "right": "12",
+      "theta_mesh": "0.001"
+    }
+  ],
+  "constants": {
+    "Gamma0": "0.72228181114",
+    "d0": "0.38450115256490909839748508664072130132915532856180183388467987221146403462511537"
+  },
+  "cutoffs": {
+    "critical_left": "0.43056",
+    "critical_right": "0.43057",
+    "large_endpoint": "12",
+    "right_mid": "0.7",
+    "right_tail": "4",
+    "small_endpoint": "0.01"
+  },
+  "schema_version": 1,
+  "status": "certified_transcript_for_Gamma0_0p72228181114"
+}
