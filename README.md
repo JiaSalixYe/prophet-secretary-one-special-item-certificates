@@ -16,9 +16,8 @@ It neither searches for an optimum nor assumes that an optimizer found one.
 
 These are auxiliary numerical claims. The original finite-n guarantees and
 asymptotic optimality additionally use the paper's mathematical theorems.
-The large-parameter lower bound uses CFHOV (2021), Theorem 2;
-[the proof note](docs/proof.md) explains this dependency and the conservative
-IID constant `37/50` checked by the program.
+The lower certificate follows Appendix A.6: explicit outer policies, a central
+curvature bound, and a validated evaluation of the value and slope at 0.40714.
 
 ## Run
 
@@ -39,32 +38,15 @@ is not a certificate. Do not disable assertions with `-O` or `PYTHONOPTIMIZE`.
 
 Every run recomputes its claim from scratch: no checkpoints, cached margins,
 optimization packages, network access, or generated files are required.
-Runtimes on the preparation machine were about 2–4 minutes for `single`,
-6 minutes for `lower`, and 10 seconds for `upper`; speed depends on the machine.
-Redirect stdout to a file if a transcript is wanted.
+See [the proof note](docs/proof.md) for the mathematical role of each check.
 
 ## Read the code
 
-```text
-verify.py            Three entry points and exact target checks
-single/checker/      Single-threshold formulas and Decimal interval arithmetic
-single/certificate/ Frozen seven-part certificate and interval rows
-two/verify_lower.py  Fresh curve checks, adjacent-parameter coverage, IID constant
-two/checker_prefix.py, continuous_kernel.py, dyadic.py
-                     Continuous rank/time bounds with outward integer intervals
-two/check_upper.py   Controlled reward plus a rigorous optimality-defect bound
-two/cover.json       Ordered parameter/curve list (no cached numerical results)
-two/curves/, two/upper_input.json
-                     Frozen witnesses
-tests/               Regression cases, including the independent audit's counterexamples
-docs/proof.md        Why the finite checks imply the continuous inequalities
-docs/series.md       Exact series recurrences used by the single-threshold checker
-```
+* `two/outer.py` checks the scalar outer bounds and the ordinary-only tail policy.
+* `two/curvature.py` checks the opening order and curvature on the whole central window.
+* `two/local_gate.py` encloses the value and slope at one point by Taylor integration.
+* `two/check_upper.py` verifies the optimal-reward bound for `two/upper_input.json`.
+* `two/dyadic.py` implements outward-rounded interval arithmetic.
+* `single/` contains the single-threshold certificate and its verifier.
 
-The mathematical computation functions and witnesses are retained from the
-reviewed research workspace. Redundant internal command-line interfaces have
-been removed; verification uses only the three commands above. Global parameter
-orchestration has also been simplified. See [SOURCES.md](SOURCES.md) for provenance and review scope.
-This is a private review version. Public release is planned after the paper and
-certificates are aligned. It is not a declaration that the entire paper has
-received a formal or exhaustive software verification.
+The earlier piecewise affine lower certificate is available at revision `5e07325`.

@@ -54,17 +54,6 @@ v=c.endpoint_j_bundle(e['claim']['left']['s'],e['claim']['left']['y'],320,Decima
 assert v.lo>0
 audit_result={'rejected_mutations':count,'audit_counterexample_rejected':True,'J_left':v.to_json()}
 
-# Small checks of the new parameter-cover orchestration.
-sys.path.insert(0,str(ROOT/'two'))
-from verify_lower import cover_parameters, distance
-from fractions import Fraction as Q
-for values in ([Q(1,5),Q(7,2)], [Q(1,10),Q(1,10),Q(7,2)]):
-    try: cover_parameters(values)
-    except ValueError: pass
-    else: raise AssertionError('invalid parameter cover accepted')
-a=dict(rank_knots=['0','1'],t0_curve=['1','1'],t1_curve=['1','1'],special_crossing='1')
-b=dict(rank_knots=['0','1'],t0_curve=['1','1/2'],t1_curve=['1','1/4'],special_crossing='1/2')
-assert distance(a,b)==Q(7,4)
 import subprocess
 p=subprocess.run([sys.executable,'-B','-O',str(ROOT/'verify.py'),'upper'],capture_output=True,text=True)
 assert p.returncode!=0 and 'assertions' in p.stderr
