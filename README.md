@@ -50,3 +50,15 @@ See [the proof note](docs/proof.md) for the mathematical role of each check.
 * `single/` contains the single-threshold certificate and its verifier.
 
 The earlier piecewise affine lower certificate is available at revision `5e07325`.
+
+## Published rules on the upper-bound instance
+
+Run `python3 two/compare_policies.py` with NumPy and SciPy installed to reproduce
+the comparison in Appendix C. It reads the same 513-class profile as the upper
+certificate and evaluates expected rewards divided by the prophet reward for
+three finite sizes and the Poisson limit. The limiting ratios are 0.70350 for
+Chen et al. (one admissible schedule), 0.71024 for Feng et al., and 0.71750
+for Li. The Chen ceiling column optimizes the special gate with the ordinary
+rates fixed. The script integrates the rare top class directly and compares
+two quadrature orders. These are floating-point evaluations on one input
+family, separate from the interval certificates above.
